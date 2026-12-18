@@ -5,6 +5,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from src.calculator import add
 
+
 def handle_request(request_target):
     url = urlsplit(request_target)
 
@@ -23,6 +24,7 @@ def handle_request(request_target):
 
     return 404, {"error": "Not found"}
 
+
 class RequestHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         status, data = handle_request(self.path)
@@ -33,6 +35,7 @@ class RequestHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
 
 if __name__ == "__main__":
     with HTTPServer(("0.0.0.0", 8080), RequestHandler) as server:
